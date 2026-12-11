@@ -37,8 +37,11 @@ MODEL_URLS = {
     ),
 }
 
-# Use absolute path to ensure models go to /app/models
-MODELS_DIR = Path("/app/models")
+IS_DOCKER = os.path.exists("/.dockerenv") or os.getenv("DOCKER_ENV") == "1"
+if IS_DOCKER:
+    MODELS_DIR = Path("/app/models")
+else:
+    MODELS_DIR = Path(os.path.dirname(os.path.dirname(__file__))) / "models"
 
 def download_model(filename: str, url: str) -> bool:
     """Download a single model file."""
